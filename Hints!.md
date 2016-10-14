@@ -1,5 +1,8 @@
 # Hints for adding mongodb to a Node Express REST service
 
+Hint: For quick navigation utilize the anchors by adding the step you want to the url like this: <https://github.com/BYUCS260/Lab5-MongoComments/wiki/Hints!#4>
+
+
 In this lab, you will create a comments feature for your application.  This feature should provide both GET and POST interfaces to your RESTFUL service.
 
 The HTTP verbs comprise a major portion of the "uniform interface" constraints to a <a href="http://www.restapitutorial.com/lessons/httpmethods.html">REST</a> service. The primary or most-commonly-used HTTP verbs (or methods, as they are properly called) are POST, GET, PUT, and DELETE. These correspond to create, read, update, and delete (or CRUD) operations, respectively.
