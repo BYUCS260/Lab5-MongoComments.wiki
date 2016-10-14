@@ -210,7 +210,7 @@ console.log('Connected');
 });
 
 ```
-1.  Now you need to put the data from the browser into the database, by adding this to your post route (make sure you take out the old sendStatus)
+1  Now you need to put the data from the browser into the database, by adding this to your post route (make sure you take out the old sendStatus)
 
 ```javascript
 var newcomment = new Comment(req.body); //[3]
@@ -221,7 +221,7 @@ newcomment.save(function(err, post) { //[4]
   res.sendStatus(200);
 });
 ```
-1.  Check to see that mongodb has been updated correctly (This is described in the book starting at page 220 and Figure 12.7).
+2  Check to see that mongodb has been updated correctly (This is described in the book starting at page 220 and Figure 12.7).
 
 You Type | Mongo Response
 --- | ---
@@ -232,7 +232,7 @@ show collections | comments<br>system.indexes
 coll = db.getCollection("comments") | weather.comments 
 coll.find() | { "Name" : "Mickey", "Comment" : "Hello", "_id" : ObjectId("54f53d5ebf89e6100c2180da") }
 
-1.  Since we didnt give mongoose a name for the collection, it pluralized the schema name and we get the collection comments.
+3  Since we didnt give mongoose a name for the collection, it pluralized the schema name and we get the collection comments.
 
 #### 5.
 At this point you have the POST (create in CRUD) part of your REST service complete.   You now need to implement the GET (read in CRUD).  First install the route in your routes/index.js file.
@@ -260,12 +260,12 @@ Comment.find(function(err,commentList) { //Calls the find() method on your datab
 });
 ```
 There are more optional parameters to the <a href="http://docs.mongodb.org/manual/reference/method/db.collection.find/">find</a> function that you could specify to get a subset of the database.
-1.  Now that you have the database collection on the server side, you need to send it back to the browser.
+2  Now that you have the database collection on the server side, you need to send it back to the browser.
 ```javascript
 res.json(commentList); //Then send them
 ```
 You should be able to test your REST service by entering the url http://yourserverip/comments into your browser
-1.  Now we want to add the jquery code to access this GET part of our REST service. 
+3  Now we want to add the jquery code to access this GET part of our REST service. 
 ```javascript
     $("#getThem").click(function() {
     $.getJSON('comment', function(data) {
