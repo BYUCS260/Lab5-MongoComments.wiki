@@ -75,7 +75,7 @@ Chapter 12 in the text will show you how to configure your database and to set u
 Now install the node modules that will allow you to connect to mongo
 
 ```
-sudo npm install -g mongoose
+sudo npm install mongoose@latest
 ```
 
 #### 1.
