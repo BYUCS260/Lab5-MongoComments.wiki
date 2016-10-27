@@ -16,9 +16,10 @@ First, create a new express application using:
 express comments
 cd comments
 npm install
+export PORT=3001
 ```
 
-Now `npm start` will begin running your server that is pre set up to handle static files.
+Now `npm start` will begin running your server on port 3001 so it doesnt interfere with lab #4 running on port 3000.  The default server is pre set up to handle static files.
 
 ### Get mongodb working on your hosting service.  If you are using the bitnami image, you just need to change the authentication settings for mongodb as shown here:
 
