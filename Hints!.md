@@ -163,7 +163,7 @@ man curl
 You will have to use curl to generate a POST request.
 
 ```
-curl --data '{"Name":"Mickey","Comment":"Hello"}' http://localhost:3000/comment
+curl --data '{"Name":"Mickey","Comment":"Hello"}' http://localhost:3001/comment
 ```
 Make sure you see the "POST comment route" message in the window where you are running node.
 #### 3.  
@@ -244,7 +244,7 @@ router.get('/comment', function(req, res, next) {
 console.log("In the GET route");
 });
 ```
-And make sure you can see this log printed out when you go to http://[yourserverip]/comment
+And make sure you can see this log printed out when you go to http://[yourserverip]:3001/comment
 1.  Now you need to connect to mongo and read the database entries, so adjust your route to look as follows:
 ```javascript
 /* GET comments from database */
