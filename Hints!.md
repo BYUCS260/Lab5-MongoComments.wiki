@@ -127,7 +127,7 @@ When the button is clicked, the callback anonymous function will grab the form v
 Try your jquery html out on your static web server running on your EC2 instance and make sure the #json div has the correct JSON string.
 
 #### 2. 
-Now lets build the REST service for POST (create in the "crud" vernacular).
+Now lets build the REST service for POST (create in the "CRUD" vernacular).
 We'll start with making a route for the comment REST service in "routes/index.js". It should currently look something like this:
 
 ```javascript
