@@ -231,7 +231,7 @@ sudo  mongo | MongoDB shell version: x.x.x<br>connecting to: test
 show dbs | [List of DBs]
 use commentDB | switched to db commentDB
 show collections | comments<br>system.indexes
-coll = db.getCollection("comments") | weather.comments 
+coll = db.getCollection("comments") | commentDB.comments 
 coll.find() | { "Name" : "Mickey", "Comment" : "Hello", "_id" : ObjectId("54f53d5ebf89e6100c2180da") }
 
 3  Since we didnt give mongoose a name for the collection, it pluralized the schema name and we get the collection comments.
