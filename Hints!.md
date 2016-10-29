@@ -263,11 +263,13 @@ Comment.find(function(err,commentList) { //Calls the find() method on your datab
 });
 ```
 There are more optional parameters to the <a href="http://docs.mongodb.org/manual/reference/method/db.collection.find/">find</a> function that you could specify to get a subset of the database.
+
 2  Now that you have the database collection on the server side, you need to send it back to the browser.
 ```javascript
 res.json(commentList); //Then send them
 ```
 You should be able to test your REST service by entering the url http://yourserverip/comments into your browser
+
 3  Now we want to add the jquery code to access this GET part of our REST service. 
 ```javascript
     $("#getThem").click(function() {
