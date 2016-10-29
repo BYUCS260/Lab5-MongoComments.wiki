@@ -246,6 +246,7 @@ console.log("In the GET route");
 });
 ```
 And make sure you can see this log printed out when you go to http://[yourserverip]:3001/comment
+
 1.  Now you need to connect to mongo and read the database entries, so adjust your route to look as follows:
 ```javascript
 /* GET comments from database */
