@@ -9,8 +9,9 @@ You will implement a POST on your "http://yourserver.org/comments" REST service 
 
 The following steps may help you in implementing your node.js service utilizing express and mongodb.  
 
+Since you followed the directions and used github classroom, just clone the repository down and then cd into it and do npm install to get up to speed.
 
-First, if you didn't follow the directions to utilize github classroom, create a new express application using the following commands:
+*If you didn't follow the directions* to utilize github classroom, create a new express application using the following commands:
 
 ```
 express comments
@@ -18,9 +19,7 @@ cd comments
 npm install
 ```
 
-If you used github classroom, just clone the repository down and then cd into it and do npm install to get up to speed.
-
-You can use the command `export PORT=3001` to change what port your application runs on. This will only change it for the duration of that terminal session. Now `npm start` will begin running your server on port 3001 so it doesn't interfere with lab #4 running on port 3000.  The default server is already set up to handle static files.
+You can use the command `export PORT=3005` to change what port your application runs on. This will only change it for the duration of that terminal session. Now `npm start` will begin running your server on port 3005 so it doesn't interfere with lab #4 running on port 3004. You could also specify the port by using a command like: `PORT=3005 npm start`. The default express server is already set up to handle static files.
 
 ### Get mongodb working on your hosting service.  If you are using the bitnami image, you just need to change the authentication settings for mongodb as shown here:
 
