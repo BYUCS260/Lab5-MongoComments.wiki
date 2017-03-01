@@ -52,10 +52,10 @@ You can use the command `export PORT=3005` to change what port your application 
     sudo /opt/bitnami/ctlscript.sh start mongodb
     ```
 
-### If you are using an EC2 image other than bitnami, or another hosting service, you should follow this step to get mongo installed.(You dont need to do this if you are on bitnami)
+##### If you are using an EC2 image other than bitnami, or another hosting service, you should follow this step to get mongo installed.(You dont need to do this if you are on bitnami)
 
 <a href="http://docs.mongodb.org/manual/tutorial/install-mongodb-on-linux/">Install mongodb</a>.  This process is covered in chapter 12 of the textbook.  I suggest that you use version 2.4.8 since this is the version used in the book.  
-###LINUX Users:
+######LINUX Users:
 
 ```
 cd /usr/local/src
@@ -70,12 +70,14 @@ sudo nohup mongod --fork --logpath /var/log/mongodb.log
 This will start mongod in the background so you can connect to it anytime you are on the machine.  You will have to kill it manually if you want it to stop.  It will create database files in the default directory "/data/db".
 
 
+
+Chapter 12 in the text shows you how to configure your database and to set up users.  Start on page 216 to see how to control access to your database.
+
 ### Bitnami users should pick back up here
-Chapter 12 in the text will show you how to configure your database and to set up users.  Start on page 216 to see how to control access to your database.
-Now install the node modules that will allow you to connect to mongo
+Now install the node modules that will allow you to connect to mongo. Make sure you're in the correct project directory.
 
 ```
-sudo npm install mongoose@latest
+sudo npm install mongoose@latest --save
 ```
 
 #### 1.
@@ -151,6 +153,8 @@ res.sendStatus(200);
 ```
 Verify that you see the "POST comment route" log in your ssh window when you access the url through curl:
 
+Man page for reference:
+
 ```
 man curl
 -d, --data <data>
@@ -160,13 +164,17 @@ man curl
             cause curl to pass the data to the server using the content-type
             application/x-www-form-urlencoded. 
 ```
+
 You will have to use curl to generate a POST request.
 
 ```
 curl --data '{"Name":"Mickey","Comment":"Hello"}' http://localhost:3001/comment
 ```
+
 Make sure you see the "POST comment route" message in the window where you are running node.
+
 #### 3.  
+
 Now lets see if we can generate that same HTTP POST request through your jquery html.  Fortunately, it is really easy to do this with jquery, so add the following to your comments.js inside the function run with the "serialize" button.
 
 ```javascript
@@ -181,8 +189,11 @@ success: function(data,textStatus) {
 }
 })
 ```
-Check to make sure you get to your POST route.
+
+Check to make sure you get to your POST route from your frontend.
+
 #### 4.
+
 Now we need to interpret this data on the back end node service. Due to using express, which has a middleware called body parser, the data will come in one giant block, and we'll need to pick the pieces out that we need. First, check to make sure the request contains what you want by adding the following line to your POST route (before the sendStatus line): 
 
 ```javascript
@@ -211,7 +222,8 @@ console.log('Connected');
 });
 
 ```
-1  Now you need to put the data from the browser into the database, by adding this to your post route (make sure you take out the old sendStatus)
+
+1.  Now you need to put the data from the browser into the database, by adding this to your post route (make sure you take out the old sendStatus)
 
 ```javascript
 var newcomment = new Comment(req.body); //[3]
@@ -222,7 +234,8 @@ newcomment.save(function(err, post) { //[4]
   res.sendStatus(200);
 });
 ```
-2  Check to see that mongodb has been updated correctly (This is described in the book starting at page 220 and Figure 12.7).
+
+2  Check to see that mongodb has been updated correctly (This is described in the book starting at page 220 and Figure 12.7). You can do this using the following commands, which should have similar output to the table.
 
 You Type | Mongo Response
 --- | ---
@@ -233,7 +246,7 @@ show collections | comments<br>system.indexes
 coll = db.getCollection("comments") | commentDB.comments 
 coll.find() | { "Name" : "Mickey", "Comment" : "Hello", "_id" : ObjectId("54f53d5ebf89e6100c2180da") }
 
-3  Since we didnt give mongoose a name for the collection, it pluralized the schema name and we get the collection comments.
+3.  Since we didn't give mongoose a name for the collection, it pluralized the schema name and we get the collection comments.
 
 #### 5.
 At this point you have the POST (create in CRUD) part of your REST service complete.   You now need to implement the GET (read in CRUD).  First install the route in your routes/index.js file.
@@ -244,9 +257,11 @@ router.get('/comment', function(req, res, next) {
 console.log("In the GET route");
 });
 ```
+
 And make sure you can see this log printed out when you go to http://[yourserverip]:3001/comment
 
 1.  Now you need to connect to mongo and read the database entries, so adjust your route to look as follows:
+
 ```javascript
 /* GET comments from database */
 router.get('/comment', function(req, res, next) {
@@ -261,15 +276,19 @@ Comment.find(function(err,commentList) { //Calls the find() method on your datab
 })
 });
 ```
+
 There are more optional parameters to the <a href="http://docs.mongodb.org/manual/reference/method/db.collection.find/">find</a> function that you could specify to get a subset of the database.
 
 2  Now that you have the database collection on the server side, you need to send it back to the browser.
+
 ```javascript
-res.json(commentList); //Then send them
+res.json(commentList); //Then send the comments
 ```
+
 You should be able to test your REST service by entering the url http://yourserverip/comments into your browser
 
 3  Now we want to add the jquery code to access this GET part of our REST service. 
+
 ```javascript
     $("#getThem").click(function() {
     $.getJSON('comment', function(data) {
@@ -285,6 +304,7 @@ You should be able to test your REST service by entering the url http://yourserv
   })
 
 ```
+
 Test to make sure you can insert comments using your REST POST route and get the result back using your REST GET route.
 
-I hope you realize the power of having a javascript object that can be passed directly to your node.js REST service that can be placed directly into the mongo database.  You can then directly grab the document object out of the database and pass it back to your javascript front end.  We didnt cover queries, but you conduct queries by creating an object that is passed to the query interface of mongo.
+I hope you realize the power of having a javascript object that can be passed directly to your node.js REST service that can be placed directly into the mongo database.  You can then directly grab the document object out of the database and pass it back to your javascript front end.  We didnt cover queries, but you conduct queries by creating an object that is passed to the query interface of mongo. Make sure that you implement deletion of comments in a way that fits the page object.
