@@ -104,7 +104,7 @@ So, lets build this object in a new jquery index.html file and make sure it is f
 <label for="comment">comment: </label><input type="text" id="comment" placeholder="Comment"><br>
 </form>
 
-<button id="postComment">Serialize form values</button>
+<button id="postComment">Post Comment</button>
 <button id="getComments">Get Comments</button>
 <button id="deleteComments">Delete All</button>
 <div id="json"></div>
