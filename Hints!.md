@@ -100,12 +100,13 @@ So, lets build this object in a new jquery index.html file and make sure it is f
 
 <body>
 <form id="commentForm" action="">
-<label for="name">Name: </label><input type="text" id="Name" placeholder="Name"><br>
-<label for="comment">comment: </label><input type="text" id="Comment" placeholder="Comment"><br>
+<label for="name">Name: </label><input type="text" id="name" placeholder="Name"><br>
+<label for="comment">comment: </label><input type="text" id="comment" placeholder="Comment"><br>
 </form>
 
-<button id="serialize">Serialize form values</button>
-<button id="getThem">Get Comments</button>
+<button id="postComment">Serialize form values</button>
+<button id="getComments">Get Comments</button>
+<button id="deleteComments">Delete All</button>
 <div id="json"></div>
 <div id="done"></div>
 <div id="comments"></div>
@@ -117,7 +118,7 @@ Next you'll need to create your comments.js file inside the "/javascripts" folde
 
 ```javascript
 $(document).ready(function(){
-  $("#serialize").click(function(){
+  $("#postComment").click(function(){
       var myobj = {Name:$("#Name").val(),Comment:$("#Comment").val()};
       jobj = JSON.stringify(myobj);
       $("#json").text(jobj);
@@ -175,7 +176,7 @@ Make sure you see the "POST comment route" message in the window where you are r
 
 #### 3.  
 
-Now lets see if we can generate that same HTTP POST request through your jquery html.  Fortunately, it is really easy to do this with jquery, so add the following to your comments.js inside the function run with the "serialize" button.
+Now lets see if we can generate that same HTTP POST request through your jquery html.  Fortunately, it is really easy to do this with jquery, so add the following to your comments.js inside the function run with the "postComment" button.
 
 ```javascript
 var url = "comment";
@@ -290,7 +291,7 @@ You should be able to test your REST service by entering the url http://yourserv
 3  Now we want to add the jquery code to access this GET part of our REST service. 
 
 ```javascript
-    $("#getThem").click(function() {
+    $("#getComments").click(function() {
     $.getJSON('comment', function(data) {
       console.log(data);
       var everything = "<ul>";
