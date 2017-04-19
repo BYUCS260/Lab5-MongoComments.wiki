@@ -119,7 +119,7 @@ Next you'll need to create your comments.js file inside the "/javascripts" folde
 ```javascript
 $(document).ready(function(){
   $("#postComment").click(function(){
-      var myobj = {Name:$("#Name").val(),Comment:$("#Comment").val()};
+      var myobj = {Name:$("#name").val(),Comment:$("#comment").val()};
       jobj = JSON.stringify(myobj);
       $("#json").text(jobj);
   });
