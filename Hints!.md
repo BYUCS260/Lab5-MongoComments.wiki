@@ -54,7 +54,7 @@ You can use the command `export PORT=3005` to change what port your application 
 
 ##### If you are using an EC2 image other than bitnami, or another hosting service, you should follow this step to get mongo installed.(You dont need to do this if you are on bitnami)
 
-<a href="http://docs.mongodb.org/manual/tutorial/install-mongodb-on-linux/">Install mongodb</a>.  This process is covered in chapter 12 of the textbook.  I suggest that you use version 2.4.8 since this is the version used in the book.  
+<a href="http://docs.mongodb.org/manual/tutorial/install-mongodb-on-linux/">Install mongodb</a>.  
 ######LINUX Users:
 
 ```
@@ -68,10 +68,6 @@ sudo mkdir /data/db
 sudo nohup mongod --fork --logpath /var/log/mongodb.log
 ```
 This will start mongod in the background so you can connect to it anytime you are on the machine.  You will have to kill it manually if you want it to stop.  It will create database files in the default directory "/data/db".
-
-
-
-Chapter 12 in the text shows you how to configure your database and to set up users.  Start on page 216 to see how to control access to your database.
 
 ### Bitnami users should pick back up here
 Now install the node modules that will allow you to connect to mongo. Make sure you're in the correct project directory.
