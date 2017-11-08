@@ -4,7 +4,7 @@ In this lab, you will create a comments feature for your application.  This feat
 
 The HTTP verbs comprise a major portion of the "uniform interface" constraints to a <a href="http://www.restapitutorial.com/lessons/httpmethods.html">REST</a> service. The primary or most-commonly-used HTTP verbs (or methods, as they are properly called) are POST, GET, PUT, and DELETE. These correspond to create, read, update, and delete (or CRUD) operations, respectively.
 
-You will implement a POST on your "http://yourserver.org/comments" REST service for "create" to write a comment to the database, and GET for "read" to read all of the comments from the database.  
+You will implement a POST on your "http://yourserver.org/comment" REST service for "create" to write a comment to the database, and GET for "read" to read all of the comments from the database.  
 
 
 The following steps may help you in implementing your node.js service utilizing express and mongodb.  
