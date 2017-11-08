@@ -165,7 +165,7 @@ man curl
 You will have to use curl to generate a POST request.
 
 ```
-curl --data '{"Name":"Mickey","Comment":"Hello"}' http://localhost:3001/comment
+curl --data '{"Name":"Mickey","Comment":"Hello"}' -H "Content-Type: application/json" http://localhost:3000/comment
 ```
 
 Make sure you see the "POST comment route" message in the window where you are running node.
