@@ -25,7 +25,7 @@ You can use the command `export PORT=3005` to change what port your application 
 Now install the node modules that will allow you to connect to mongo. Make sure you're in the correct project directory.
 
 ```
-sudo npm install mongoose@latest --save
+npm install mongoose@latest --save
 ```
 
 #### 1.
