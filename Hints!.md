@@ -11,7 +11,7 @@ The following steps may help you in implementing your node.js service utilizing 
 
 Since you followed the directions and used github classroom, just clone the repository down and then cd into it and do npm install to get up to speed.
 
-*If you didn't follow the directions* to utilize github classroom, create a new express application using the following commands:
+Otherwise, create a new express application using the following commands:
 
 ```
 express comments
@@ -21,55 +21,7 @@ npm install
 
 You can use the command `export PORT=3005` to change what port your application runs on. This will only change it for the duration of that terminal session. Now `npm start` will begin running your server on port 3005 so it doesn't interfere with lab #4 running on port 3004. You could also specify the port by using a command like: `PORT=3005 npm start`. The default express server is already set up to handle static files.
 
-### Get mongodb working on your hosting service.  If you are using the bitnami image, you just need to change the authentication settings for mongodb as shown here:
 
-1.  First stop the mongo daemon
-
-    ```
-    sudo /opt/bitnami/ctlscript.sh stop mongodb
-    ```
-1.  Edit the configuration file to turn off authentication
-
-    ```
-    sudo nano /home/bitnami/stack/mongodb/mongodb.conf
-    ```
-  Change the lines:
-
-    ```
-    #noauth = true
-    auth = true
-    ```
-  to
-
-    ```
-    noauth = true
-    #auth = true
-    ```
-  and save the file.
-1.  Start the mongo daemon
-
-    ```
-    sudo /opt/bitnami/ctlscript.sh start mongodb
-    ```
-
-##### If you are using an EC2 image other than bitnami, or another hosting service, you should follow this step to get mongo installed.(You dont need to do this if you are on bitnami)
-
-<a href="http://docs.mongodb.org/manual/tutorial/install-mongodb-on-linux/">Install mongodb</a>.  
-######LINUX Users:
-
-```
-cd /usr/local/src
-sudo curl -O http://downloads.mongodb.org/linux/mongodb-linux-x86_64-2.4.8.tgz
-sudo tar -zxvf mongodb-linux-x86_64-2.4.8.tgz
-cd mongodb-linux-x86_64-2.4.8
-sudo cp bin/* /usr/local/bin
-sudo mkdir /data
-sudo mkdir /data/db
-sudo nohup mongod --fork --logpath /var/log/mongodb.log
-```
-This will start mongod in the background so you can connect to it anytime you are on the machine.  You will have to kill it manually if you want it to stop.  It will create database files in the default directory "/data/db".
-
-### Bitnami users should pick back up here
 Now install the node modules that will allow you to connect to mongo. Make sure you're in the correct project directory.
 
 ```
@@ -165,7 +117,7 @@ man curl
 You will have to use curl to generate a POST request.
 
 ```
-curl --data '{"Name":"Mickey","Comment":"Hello"}' -H "Content-Type: application/json" http://localhost:3000/comment
+curl --data '{"Name":"Mickey","Comment":"Hello"}' -H "Content-Type: application/json" http://localhost:3005/comment
 ```
 
 Make sure you see the "POST comment route" message in the window where you are running node.
