@@ -155,7 +155,7 @@ Finally, now that we know the comment we've made is correct, we can save it to o
 /* Set up mongoose in order to connect to mongo database */
 var mongoose = require('mongoose'); //Adds mongoose as a usable dependency
 
-mongoose.connect('mongodb://localhost/commentDB'); //Connects to a mongo database called "commentDB"
+mongoose.connect('mongodb://localhost/commentDB', { useMongoClient: true }); //Connects to a mongo database called "commentDB"
 
 var commentSchema = mongoose.Schema({ //Defines the Schema for this database
 Name: String,
