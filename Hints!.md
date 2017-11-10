@@ -117,11 +117,23 @@ man curl
 You will have to use curl to generate a POST request.
 
 ```
-curl --data '{"Name":"Mickey","Comment":"Hello"}' -H "Content-Type: application/json" http://localhost:3005/comment
+curl -X "POST" --data '{"Name":"Mickey","Comment":"Hello"}' -H "Content-Type: application/json" http://localhost:3005/comment
 ```
 
 Make sure you see the "POST comment route" message in the window where you are running node.
 
+You can also use curl to test your GET commands
+
+```
+curl -X "GET" http://localhost:3005/comment
+```
+
+You can also use curl to test DELETE commands
+
+```
+curl -X "DELETE" http://localhost:3005/comment
+```
+Notice that we are using the same URL with different verbs.
 #### 3.  
 
 Now lets see if we can generate that same HTTP POST request through your jquery html.  Fortunately, it is really easy to do this with jquery, so add the following to your comments.js inside the function run with the "postComment" button.
