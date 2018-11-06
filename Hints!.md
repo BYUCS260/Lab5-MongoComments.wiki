@@ -28,7 +28,7 @@ Now install the node modules that will allow you to connect to mongo. Make sure 
 npm install mongoose@latest --save
 ```
 
-#### 1.
+#### 1. 
 For this lab we will be creating and saving comments, so lets start with creating our index.html inside our "/public" folder.
 We would like to send a javascript object to our node.js service that has the following form:
 
@@ -96,7 +96,7 @@ So, go ahead and delete the existing route (as it is irrelevant to this project)
 
 ```javascript
 router.post('/comment', function(req, res, next) {
-console.log("POST comment route"); //[1]
+console.log("POST comment route"); 
 res.sendStatus(200);
 });
 ```
@@ -135,7 +135,6 @@ curl -X "DELETE" http://localhost:3005/comment
 ```
 Notice that we are using the same URL with different verbs.
 #### 3.  
-
 Now lets see if we can generate that same HTTP POST request through your jquery html.  You know how to do this with jquery, so add the following to your comments.js inside the function run with the "postComment" button.
 
 ```javascript
@@ -154,11 +153,10 @@ success: function(data,textStatus) {
 Check to make sure you get to your POST route from your frontend.
 
 #### 4.
-
 Now we need to interpret this data on the back end node service. Due to using express, which has a middleware called body parser, the data will come in one giant block, and we'll need to pick the pieces out that we need. First, check to make sure the request contains what you want by adding the following line to your POST route (before the sendStatus line): 
 
 ```javascript
-console.log(req.body); //[2]
+console.log(req.body); 
 ```
 
 Finally, now that we know the comment we've made is correct, we can save it to our database. This takes two steps. First, we need to connect to the database using mongoose (which we installed earlier).  Add the following to your routes/index.js file near the top.
@@ -184,32 +182,34 @@ db.once('open', function() { //Lets us know when we're connected
 
 ```
 
-#### 5.  Now you need to put the data from the browser into the database, by adding this to your post route (make sure you take out the old sendStatus)
+#### 5.  
+Now you need to put the data from the browser into the database, by adding this to your post route (make sure you take out the old sendStatus)
 
 ```javascript
-var newcomment = new Comment(req.body); //[3]
-console.log(newcomment); //[3]
-newcomment.save(function(err, post) { //[4]
+var newcomment = new Comment(req.body); 
+console.log(newcomment); 
+newcomment.save(function(err, post) { 
   if (err) return console.error(err);
   console.log(post);
   res.sendStatus(200);
 });
 ```
 
-2  Check to see that mongodb has been updated correctly (This is described in the book starting at page 220 and Figure 12.7). You can do this using the following commands, which should have similar output to the table.
+#### 6.
+Check to see that mongodb has been updated correctly. You can do this using the following commands, which should have similar output to the table.
 
 You Type | Mongo Response
 --- | ---
-sudo  mongo | MongoDB shell version: x.x.x<br>connecting to: test
+mongo | MongoDB shell version: x.x.x<br>connecting to: test
 show dbs | [List of DBs]
 use commentDB | switched to db commentDB
 show collections | comments<br>system.indexes
 coll = db.getCollection("comments") | commentDB.comments 
 coll.find() | { "Name" : "Mickey", "Comment" : "Hello", "_id" : ObjectId("54f53d5ebf89e6100c2180da") }
 
-3.  Since we didn't give mongoose a name for the collection, it pluralized the schema name and we get the collection comments.
+Since we didn't give mongoose a name for the collection, it pluralized the schema name and we get the collection comments.
 
-#### 5.
+#### 7.
 At this point you have the POST (create in CRUD) part of your REST service complete.   You now need to implement the GET (read in CRUD).  First install the route in your routes/index.js file.
 
 ```javascript
@@ -219,9 +219,10 @@ console.log("In the GET route");
 });
 ```
 
-And make sure you can see this log printed out when you go to http://[yourserverip]:3001/comment
+And make sure you can see this log printed out when you go to http://[yourserverip]:4200/comment
 
-1.  Now you need to connect to mongo and read the database entries, so adjust your route to look as follows:
+#### 8.  
+Now you need to connect to mongo and read the database entries, so adjust your route to look as follows:
 
 ```javascript
 /* GET comments from database */
@@ -231,8 +232,6 @@ Comment.find(function(err,commentList) { //Calls the find() method on your datab
   if (err) return console.error(err); //If there's an error, print it out
   else {
     console.log(commentList); //Otherwise console log the comments you found
-    
-    
   }
 })
 });
@@ -240,7 +239,8 @@ Comment.find(function(err,commentList) { //Calls the find() method on your datab
 
 There are more optional parameters to the <a href="http://docs.mongodb.org/manual/reference/method/db.collection.find/">find</a> function that you could specify to get a subset of the database.
 
-2  Now that you have the database collection on the server side, you need to send it back to the browser.
+#### 9.  
+Now that you have the database collection on the server side, you need to send it back to the browser.
 
 ```javascript
 res.json(commentList); //Then send the comments
