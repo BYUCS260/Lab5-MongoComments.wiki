@@ -19,7 +19,7 @@ cd comments
 npm install
 ```
 
-You can use the command `export PORT=3005` to change what port your application runs on. This will only change it for the duration of that terminal session. Now `npm start` will begin running your server on port 3005 so it doesn't interfere with lab #4 running on port 3004. You could also specify the port by using a command like: `PORT=3005 npm start`. The default express server is already set up to handle static files.
+You can use the command `export PORT=4200` to change what port your application runs on. This will only change it for the duration of that terminal session. Now `npm start` will begin running your server on port 4200. You could also specify the port by using a command like: `PORT=4200 npm start`. The default express server is already set up to handle static files.
 
 
 Now install the node modules that will allow you to connect to mongo. Make sure you're in the correct project directory.
@@ -117,7 +117,7 @@ man curl
 You will have to use curl to generate a POST request.
 
 ```
-curl -X "POST" --data '{"Name":"Mickey","Comment":"Hello"}' -H "Content-Type: application/json" http://localhost:3005/comment
+curl -X "POST" --data '{"Name":"Mickey","Comment":"Hello"}' -H "Content-Type: application/json" http://localhost:4200/comment
 ```
 
 Make sure you see the "POST comment route" message in the window where you are running node.
@@ -136,7 +136,7 @@ curl -X "DELETE" http://localhost:3005/comment
 Notice that we are using the same URL with different verbs.
 #### 3.  
 
-Now lets see if we can generate that same HTTP POST request through your jquery html.  Fortunately, it is really easy to do this with jquery, so add the following to your comments.js inside the function run with the "postComment" button.
+Now lets see if we can generate that same HTTP POST request through your jquery html.  You know how to do this with jquery, so add the following to your comments.js inside the function run with the "postComment" button.
 
 ```javascript
 var url = "comment";
@@ -167,11 +167,11 @@ Finally, now that we know the comment we've made is correct, we can save it to o
 /* Set up mongoose in order to connect to mongo database */
 var mongoose = require('mongoose'); //Adds mongoose as a usable dependency
 
-mongoose.connect('mongodb://localhost/commentDB', { useMongoClient: true }); //Connects to a mongo database called "commentDB"
+mongoose.connect('mongodb://localhost/commentDB',{ useNewUrlParser: true }); //Connects to a mongo database called "commentDB"
 
 var commentSchema = mongoose.Schema({ //Defines the Schema for this database
-Name: String,
-Comment: String
+    Name: String,
+    Comment: String
 });
 
 var Comment = mongoose.model('Comment', commentSchema); //Makes an object from that schema as a model
@@ -179,7 +179,7 @@ var Comment = mongoose.model('Comment', commentSchema); //Makes an object from t
 var db = mongoose.connection; //Saves the connection as a variable to use
 db.on('error', console.error.bind(console, 'connection error:')); //Checks for connection errors
 db.once('open', function() { //Lets us know when we're connected
-console.log('Connected');
+    console.log('Connected');
 });
 
 ```
