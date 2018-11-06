@@ -184,7 +184,7 @@ db.once('open', function() { //Lets us know when we're connected
 
 ```
 
-1.  Now you need to put the data from the browser into the database, by adding this to your post route (make sure you take out the old sendStatus)
+#### 5.  Now you need to put the data from the browser into the database, by adding this to your post route (make sure you take out the old sendStatus)
 
 ```javascript
 var newcomment = new Comment(req.body); //[3]
